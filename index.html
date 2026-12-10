@@ -11,7 +11,7 @@
   body { margin: 0; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
          background: #f4f5f8; color: #1d1d1f; }
   header { background: var(--navy); color: white; padding: 48px 24px 36px; }
-  header .inner, main, footer { max-width: 1150px; margin: 0 auto; }
+  header .inner, main, footer { max-width: 1100px; margin: 0 auto; }
   header h1 { margin: 0; font-size: 2.6rem; letter-spacing: 0.04em; text-transform: uppercase; }
   header p.sub { margin: 6px 0 18px; font-size: 1.1rem; opacity: 0.85; }
   header p.intro { max-width: 720px; line-height: 1.6; margin: 0; opacity: 0.95; }
@@ -50,7 +50,7 @@
 <h2 id="timeline">Study timeline</h2>
 <section class="card">
 <p class="desc">Key moments in SAGE data collection. Years marked ◆ on the charts below note the timeline events.</p>
-<div class="tl-wrap"><div class="tl" style="grid-template-columns: repeat(6, minmax(150px, 1fr));">
+<div class="tl-wrap"><div class="tl" style="grid-template-columns: repeat(6, minmax(0, 1fr));">
 <div class="tl-col tl-up" style="--c:#043f77">
   <div class="tl-top"><div class="tl-icon"><i class="ti ti-flag"></i></div><div class="tl-stem"></div></div>
   <div class="tl-band"><span class="tl-dot"></span></div>
@@ -84,24 +84,24 @@
 </div></div>
 </section>
 <style>
-  .tl-wrap { overflow-x: auto; padding: 10px 0 4px; }
+  .tl-wrap { padding: 10px 0 4px; }   /* no scroll bar: the stops shrink to fit the card */
   .tl { display: grid; }
   .tl-col { display: grid; grid-template-rows: 190px 40px 190px; text-align: center; }
-  .tl-top, .tl-bot { display: flex; flex-direction: column; align-items: center; padding: 0 10px; }
+  .tl-top, .tl-bot { display: flex; flex-direction: column; align-items: center; padding: 0 6px; min-width: 0; }
   .tl-top { justify-content: flex-end; }
   .tl-bot { justify-content: flex-start; }
   .tl-band { background: var(--c); display: flex; align-items: center; justify-content: center; }
   .tl-col:first-child .tl-band { border-radius: 20px 0 0 20px; }
   .tl-col:last-child  .tl-band { border-radius: 0 20px 20px 0; }
   .tl-dot { width: 14px; height: 14px; border-radius: 50%; background: white; }
-  .tl-icon { width: 74px; height: 74px; border-radius: 50%; background: var(--c); color: white;
-             display: flex; align-items: center; justify-content: center; font-size: 34px; flex: none; }
+  .tl-icon { width: clamp(50px, 6vw, 74px); height: clamp(50px, 6vw, 74px); border-radius: 50%; background: var(--c); color: white;
+             display: flex; align-items: center; justify-content: center; font-size: clamp(24px, 2.8vw, 34px); flex: none; }
   .tl-stem { width: 4px; height: 56px; background: var(--c); flex: none; }
   .tl-down .tl-bot .tl-icon { order: 2; }
   .tl-down .tl-bot .tl-stem { order: 1; }
-  .tl-year { font-size: 1.8rem; font-weight: 800; color: var(--c); line-height: 1.1; }
-  .tl-title { font-weight: 700; color: #1d1d1f; margin-top: 2px; }
-  .tl-note { color: #555; font-size: 0.92rem; line-height: 1.4; margin-top: 2px; }
+  .tl-year { font-size: clamp(1.25rem, 2.3vw, 1.8rem); font-weight: 800; color: var(--c); line-height: 1.1; }
+  .tl-title { font-weight: 700; color: #1d1d1f; margin-top: 2px; font-size: clamp(0.85rem, 1.2vw, 1rem); }
+  .tl-note { color: #555; font-size: clamp(0.8rem, 1.1vw, 0.92rem); line-height: 1.4; margin-top: 2px; }
   .tl-up .tl-text { padding-top: 12px; }
   .tl-down .tl-text { padding-bottom: 12px; display: flex; flex-direction: column; }
   .tl-down .tl-text .tl-year { order: 3; margin-top: 6px; }
