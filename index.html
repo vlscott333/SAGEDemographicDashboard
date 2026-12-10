@@ -211,8 +211,11 @@
 
     const narrow = document.getElementById("nt-chart").clientWidth < 600;
     // fit the title, switch, chart and notes in the window (the card on the web page, or the block itself)
-    const box = document.getElementById("nt-chart").closest(".card") || document.querySelector(".nt-wrap");
-    const extra = box.offsetHeight - document.getElementById("nt-chart").offsetHeight;
+    const chartEl = document.getElementById("nt-chart");
+    const box = chartEl.closest(".card") || document.querySelector(".nt-wrap");
+    // on the web page, also count the section heading above the card (e.g. "Race")
+    const head = box.previousElementSibling && box.previousElementSibling.tagName === "H2" ? box.previousElementSibling : box;
+    const extra = box.getBoundingClientRect().bottom - head.getBoundingClientRect().top - chartEl.offsetHeight;
     const H = Math.round(Math.max(P.minHeight, Math.min(P.height, window.innerHeight - 24 - extra)));
     const gap = shown.length < 5 ? 0.45 : 0.25;
     const glowOn = all && P.showGlow;     // red glow only in the all-years view
@@ -500,7 +503,10 @@
   // tallest a chart can be so its whole card (description, chart, notes) fits in the window
   function fitHeight(gd, target) {
     const card = gd.closest(".card");
-    const extra = card ? card.offsetHeight - gd.offsetHeight : 0;
+    if (!card) return target;
+    // count the section heading above the card too (e.g. "Age"), so heading + chart + text fit together
+    const head = card.previousElementSibling && card.previousElementSibling.tagName === "H2" ? card.previousElementSibling : card;
+    const extra = card.getBoundingClientRect().bottom - head.getBoundingClientRect().top - gd.offsetHeight;
     return Math.round(Math.max(FIT_MIN, Math.min(target, window.innerHeight - 24 - extra)));
   }
 
